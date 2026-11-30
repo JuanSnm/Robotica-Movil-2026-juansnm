@@ -1,30 +1,38 @@
 # PRACTICA 5 
 
 
-## CASO_1: 
+## CASO_1: Small Laser Mapping Warehouse 
 
 ### Video
 
 
-https://github.com/user-attachments/assets/002b3031-a204-4401-8a22-29a5a41b3377
+https://github.com/user-attachments/assets/5fd3de78-bb38-4532-aed7-5aa15db191a7
 
 
 
-## CASO_2: 
-
-### Video
-
-
-https://github.com/user-attachments/assets/6c9e7ef7-a77f-4626-a0b3-f3e4c3074cbd
 
 
 
-## CASO_3: 
+## CASO_2: Small Laser Mapping Warehouse - Medium Noise 
 
 ### Video
 
+https://github.com/user-attachments/assets/724f0d2e-f134-426a-b3e9-1d333085ae1b
 
-https://github.com/user-attachments/assets/0b56b343-44db-4a45-a52b-1b7b1c2149ca
+
+
+
+
+## CASO_3: Small Laser Mapping Warehouse - Hihg Noise 
+
+### Video
+
+https://github.com/user-attachments/assets/20d72eab-f621-417b-81f0-41760a31b623
+
+
+
+
+
 
 
 
