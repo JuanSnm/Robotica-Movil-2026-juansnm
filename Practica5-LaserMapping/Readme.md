@@ -18,11 +18,12 @@ La práctica se centra especialmente en analizar cómo afecta el ruido de la odo
 
 ## Funcionamiento
 
-### Localización mediante odometría
-
 El algoritmo combina tres elementos principales que son localización del robot, construcción del mapa y exploración autónoma.
 
 El funcionamiento se basa en un ciclo continuo en el que el robot obtiene información de su posición y de los obstáculos que tiene alrededor, actualiza el mapa y decide hacia dónde debe desplazarse.
+
+<br>
+
 
 ### Localización mediante odometría
 
@@ -105,12 +106,35 @@ Durante la exploración, el robot debe evitar las colisiones con los obstáculos
 
 Si algún obstáculo se encuentra demasiado cerca, se modifican las velocidades para detener el avance, girar o desplazarse lentamente. De esta manera, el algoritmo combina la exploración de zonas desconocidas con un mecanismo de seguridad que permite navegar por el entorno.
 
+<br>
+
 ## Funciones 
 
 
-## Estudio caso a caso
+
+| Función | Descripción |
+|---|---|
+| `normalizar(angulo)` | Ajusta un ángulo al intervalo [-π, π]. |
+| `log_odds(p)` | Convierte una probabilidad a valores log-odds para actualizar el mapa. |
+| `leer_posicion()` | Obtiene la posición y orientación del robot mediante la odometría (`HAL.getOdom()`). |
+| `leer_laser()` | Lee las 360 medidas del LIDAR y obtiene el ángulo, la distancia y si cada rayo detecta un obstáculo. |
+| `mundo_a_mapa(x, y)` | Transforma las coordenadas del mundo a las filas y columnas de la matriz del mapa. |
+| `centro_bloque(f, c)` | Calcula las coordenadas del centro de un bloque del mapa. |
+| `actualizar_mapa(mapa, posicion, laser)` | Actualiza el mapa probabilístico con las lecturas LIDAR. Marca como libres las zonas recorridas por los rayos y como ocupados sus puntos de impacto. |
+| `calcular_campo(mapa, posicion)` | Divide el mapa en bloques, clasifica las zonas y detecta las fronteras entre áreas conocidas y desconocidas. Después, utiliza BFS para calcular las distancias hasta ellas. |
+| `siguiente_punto(campo, posicion)` | Selecciona el siguiente objetivo de exploración siguiendo el campo de distancias calculado. |
+| `seguridad(laser, v, w)` | Comprueba las distancias a los obstáculos y modifica las velocidades para evitar colisiones. |
+
+
+## Pruebas y resultados
+
+Para comprobar el funcionamiento del algoritmo se han realizado tres ejecuciones utilizando el mismo código y los mismos parámetros. La única diferencia entre ellas es el nivel de ruido de la odometría.
 
 ### CASO_1: Small Laser Mapping Warehouse 
+
+En esta primera prueba se ejecuta el algoritmo con un nivel bajo de ruido en la odometría.
+
+Al existir un menor error en la estimación de la posición, las mediciones del LIDAR se proyectan sobre el mapa utilizando una localización más precisa. Esto favorece que las distintas observaciones se acumulen de forma coherente.
 
 #### Video
 
@@ -124,6 +148,10 @@ https://github.com/user-attachments/assets/5fd3de78-bb38-4532-aed7-5aa15db191a7
 
 ### CASO_2: Small Laser Mapping Warehouse - Medium Noise 
 
+En esta segunda prueba se mantiene exactamente el mismo código, pero se utiliza un entorno con un nivel medio de ruido en la odometría.
+
+El aumento del error en la estimación de la posición puede provocar que las mediciones del LIDAR se proyecten en posiciones ligeramente desplazadas respecto a las reales. Al acumularse estas desviaciones, pueden aparecer diferencias en la representación de paredes y obstáculos.
+
 #### Video
 
 https://github.com/user-attachments/assets/724f0d2e-f134-426a-b3e9-1d333085ae1b
@@ -134,12 +162,35 @@ https://github.com/user-attachments/assets/724f0d2e-f134-426a-b3e9-1d333085ae1b
 
 ### CASO_3: Small Laser Mapping Warehouse - Hihg Noise 
 
+En la última prueba se utiliza el entorno con el nivel más alto de ruido en la odometría.
+
+En este caso, los errores de localización pueden ser mayores y provocar una superposición menos precisa de las diferentes mediciones del LIDAR. Como consecuencia, la geometría del mapa puede presentar mayores desviaciones o irregularidades.
+
 #### Video
 
 https://github.com/user-attachments/assets/20d72eab-f621-417b-81f0-41760a31b623
 
+<br>
 
+### Comparación de resultados 
 
+Al comparar las tres ejecuciones se observa que el algoritmo es capaz de completar la exploración en los tres niveles de ruido de odometría.
+
+Sin embargo, es importante diferenciar entre completar la exploración y construir un mapa geométricamente preciso. El hecho de que el programa termine con cero fronteras pendientes indica que el algoritmo no ha detectado fronteras accesibles sin alcanzar, pero no garantiza que todas las estructuras del mapa estén representadas en su posición exacta.
+
+El aumento del ruido de odometría afecta principalmente a la localización utilizada para proyectar las mediciones del LIDAR. Por tanto, aunque el robot siga encontrando objetivos y desplazándose por el entorno, la calidad geométrica del mapa puede verse perjudicada.
+
+<br>
+
+## Conclusiones
+
+En esta práctica se ha desarrollado un algoritmo de exploración autónoma que combina la construcción de un mapa probabilístico con una estrategia de exploración basada en fronteras.
+
+El robot utiliza las mediciones del LIDAR para identificar obstáculos y espacios libres, actualiza progresivamente el mapa y selecciona nuevos objetivos para explorar las zonas desconocidas.
+
+Las tres pruebas han demostrado que el algoritmo consigue finalizar la exploración en los diferentes niveles de ruido estudiados. No obstante, la precisión del mapa depende de la calidad de la localización del robot.
+
+La principal conclusión es que una odometría más ruidosa puede provocar una mayor desviación en la posición donde se incorporan las mediciones del LIDAR, afectando a la calidad del mapa final incluso cuando el algoritmo de exploración consigue completar su recorrido.
 
 
 
