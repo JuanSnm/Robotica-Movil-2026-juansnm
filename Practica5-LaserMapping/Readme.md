@@ -125,6 +125,7 @@ Si algún obstáculo se encuentra demasiado cerca, se modifican las velocidades 
 | `siguiente_punto(campo, posicion)` | Selecciona el siguiente objetivo de exploración siguiendo el campo de distancias calculado. |
 | `seguridad(laser, v, w)` | Comprueba las distancias a los obstáculos y modifica las velocidades para evitar colisiones. |
 
+<br>
 
 ## Pruebas y resultados
 
